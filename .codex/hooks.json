@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"print('When explaining application behavior, use ODRL concepts in plain language: say who acts, what they may or must do, under which conditions, and what the user should see.')\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"print('When I request a change, you may inspect the code first. Before editing, tell me what you propose to change, what observable effects it will have, how the change produces those effects, and why they matter. Be specific and brief. Ask: OK to make this change, or do you have a question? Wait for my reply. If I approve the pending proposal, proceed. If I ask a question, answer it and keep the proposal pending. If I change the scope, present the revised proposal. Answer ordinary questions directly.')\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python C:\\Users\\pt\\.codex\\hooks\\lizard_stop.py",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
